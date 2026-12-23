@@ -1,0 +1,1 @@
+{"cmd":"env DATABASE_URL=postgresql://preview@127.0.0.1:1/preview SWEEP_INTERVAL_SECONDS=0 ./.venv/bin/uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port PORT","path":"/docs","wait":10}

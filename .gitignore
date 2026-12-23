@@ -1,0 +1,28 @@
+# secrets / config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*
+.pgpass
+
+# python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# node
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# local database
+.pgdata/
+
+*.log
+.DS_Store

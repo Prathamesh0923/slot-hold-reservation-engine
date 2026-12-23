@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slot Hold</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { margin: 0; background: #0b0f17; }
+  .card {
+    width: 1200px; height: 630px; overflow: hidden; padding: 48px 64px 32px;
+    display: flex; flex-direction: column;
+    background: #0b0f17; color: #e6edf7;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  h1 { font-size: 58px; line-height: 1.1; letter-spacing: -1.5px; }
+  .sub { margin-top: 10px; font-size: 22px; color: #9aa8bd; }
+  .pills { display: flex; gap: 10px; margin-top: 20px; }
+  .pill {
+    font-size: 15px; padding: 5px 14px; border-radius: 999px;
+    border: 1px solid #2a3550; background: #121a2a; color: #b9c8e0;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+  .box { border: 1px solid #222c42; border-radius: 12px; background: #101725; padding: 18px 22px; height: 128px; }
+  h2 { font-size: 19px; margin-bottom: 9px; }
+  p { font-size: 16px; line-height: 1.55; color: #9aa8bd; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14.5px; color: #6ee7b7; }
+  footer {
+    margin-top: auto; display: flex; justify-content: space-between;
+    font-size: 16px; color: #6f7f99;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Slot Hold</h1>
+  <div class="sub">A reservation engine for rooms, equipment and appointments that refuses to double-book.</div>
+  <div class="pills">
+    <span class="pill">Python</span>
+    <span class="pill">FastAPI</span>
+    <span class="pill">psycopg 3</span>
+    <span class="pill">PostgreSQL 16</span>
+    <span class="pill">Next.js 15</span>
+    <span class="pill">React 19</span>
+    <span class="pill">TypeScript</span>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h2>Overlaps blocked in the database</h2>
+      <p><code>EXCLUDE USING gist (resource_id, unit, blocked &amp;&amp;)</code><br>Applies to held and confirmed bookings, buffers included.</p>
+    </div>
+    <div class="box">
+      <h2>Expiring holds, safe retries</h2>
+      <p><code>POST /holds</code> with <code>Idempotency-Key</code><br>then <code>POST /bookings/{id}/confirm</code> before expiry.</p>
+    </div>
+    <div class="box">
+      <h2>Waitlist that can't be jumped</h2>
+      <p>Under a <code>FOR UPDATE</code> row lock, stale holds expire and the oldest request that fits is offered the slot.</p>
+    </div>
+    <div class="box">
+      <h2>DST-aware availability</h2>
+      <p><code>GET /availability</code>: hours, buffers, blackouts.<br>22 pytest cases, 3 frontend tests.</p>
+    </div>
+  </div>
+  <footer>
+    <span>github.com/Prathamesh0923</span>
+  </footer>
+</div>
+</body>
+</html>
